@@ -8,7 +8,7 @@
 // - Huruf gugus sengau mba, nda, ngga memakai huruf gugus sengau Bugis MPA, NRA, NGKA.
 // - Tanda pemati memakai kode tanda pepet Bugis (U+1A1B).
 // - Huruf khusus Ende memakai huruf dasar + pemilih variasi: bba (ɓ) = ba+FE00, dda (ɗ) = da+FE00, fa = pa+FE00,
-//   gha (ɣ) = ga+FE00, rra = ra+FE00, hha (ɦ) = ha+FE00.
+//   gha (ɣ) = ga+FE00, rra = ra+FE00. hha (ɦ) tidak ada di font LotaEnde, jadi ditulis ha.
 // Struktur: huruf dasar berbunyi a; tanda vokal i (atas), u (bawah), e (depan), o (belakang). e, é, dan e pepet
 // memakai tanda yang sama. Tidak ada pasangan: konsonan tanpa vokal diberi tanda pemati. Vokal di awal suku kata
 // memakai huruf a + tanda vokal. Titik, koma, dan sejenisnya menjadi pallawa ᨞; § = tanda akhir bagian.
@@ -17,10 +17,10 @@
   const KONS = {
     k: 'ᨀ', g: 'ᨁ', ng: 'ᨂ', ngg: 'ᨃ', p: 'ᨄ', b: 'ᨅ', m: 'ᨆ', mb: 'ᨇ', t: 'ᨈ', d: 'ᨉ', n: 'ᨊ', nd: 'ᨋ',
     c: 'ᨌ', j: 'ᨍ', ny: 'ᨎ', y: 'ᨐ', r: 'ᨑ', l: 'ᨒ', w: 'ᨓ', s: 'ᨔ', h: 'ᨖ',
-    bh: 'ᨅ' + VS1, dh: 'ᨉ' + VS1, f: 'ᨄ' + VS1, gh: 'ᨁ' + VS1, rh: 'ᨑ' + VS1, hh: 'ᨖ' + VS1
+    bh: 'ᨅ' + VS1, dh: 'ᨉ' + VS1, f: 'ᨄ' + VS1, gh: 'ᨁ' + VS1, rh: 'ᨑ' + VS1
   };
   // Huruf khusus bahasa Ende: [nama, bunyi]
-  const KHUSUS = { bh: ['bba', 'ɓ, b letup ke dalam'], dh: ['dda', 'ɗ, d letup ke dalam'], f: ['fa', 'f, juga v'], gh: ['gha', 'ɣ, g berdesis (ghr)'], rh: ['rra', 'r kedua'], hh: ['hha', 'ɦ, h bersuara'] };
+  const KHUSUS = { bh: ['bba', 'ɓ, b letup ke dalam'], dh: ['dda', 'ɗ, d letup ke dalam'], f: ['fa', 'f, juga v'], gh: ['gha', 'ɣ, g berdesis (ghr)'], rh: ['rra', 'r kedua'] };
   const SENGAU = { mb: 'mba', nd: 'nda', ngg: 'ngga' };
   const A = 'ᨕ', VIRAMA = 'ᨛ', PALLAWA = '᨞', BAGIAN = '᨟';
   const VOKAL = { i: 'ᨗ', u: 'ᨘ', e: 'ᨙ', 'é': 'ᨙ', o: 'ᨚ', a: '' };
@@ -30,14 +30,14 @@
   const NAMA_KONS = { ng: 'nga', ny: 'nya', ...SENGAU, ...Object.fromEntries(Object.entries(KHUSUS).map(([k, v]) => [k, v[0]])) };
   const namaKons = x => NAMA_KONS[x] || x + 'a';
 
-  const TOKEN = /\^|ngg|ng|ny|mb|nd|bh|dh|gh|rh|hh|[aiueéo]|[bcdfghjklmnpqrstvwxyz]|[0-9]+|§|[.,;:!?]+|[\s\S]/g;
+  const TOKEN = /\^|ngg|ng|ny|mb|nd|bh|dh|gh|rh|[aiueéo]|[bcdfghjklmnpqrstvwxyz]|[0-9]+|§|[.,;:!?]+|[\s\S]/g;
   const isV = x => x in VOKAL;
   const isK = x => x in KONS;
 
   function siapkan(teks) {
     return String(teks).normalize('NFC').toLowerCase()
       .replace(/(?<=^|[\s\p{L}'^])\.e/gu, 'é')
-      .replace(/ɓ/g, 'bh').replace(/ɗ/g, 'dh').replace(/ɣ/g, 'gh').replace(/ɦ/g, 'hh').replace(/ŋ/g, 'ng').replace(/ɲ/g, 'ny')
+      .replace(/ɓ/g, 'bh').replace(/ɗ/g, 'dh').replace(/ɣ/g, 'gh').replace(/ɦ/g, 'h').replace(/ŋ/g, 'ng').replace(/ɲ/g, 'ny')
       .replace(/[èêēëĕə]/g, 'e').replace(/[ôō]/g, 'o').replace(/[āàâ]/g, 'a').replace(/[īìî]/g, 'i').replace(/[ūùû]/g, 'u')
       .replace(/[’‘`ʔ]/g, "'")
       .replace(/x/g, 'ks').replace(/v/g, 'f').replace(/q/g, 'k').replace(/z/g, 'j');
@@ -127,7 +127,7 @@
         tutup();
         // Konsonan mati + huruf berikut yang bisa terbaca sebagai satu huruf (n+da → nda, ba+ha → bha): beri petik
         let l = BALIK_K[c] ?? BALIK_K[dasar];
-        if (/(?:ng|[nmbdgrh])$/.test(out) && /^(?:ng|ny|mb|nd|bh|dh|gh|rh|hh)/.test(out.slice(-1) + l) || /ng$/.test(out) && l[0] === 'g') l = "'" + l;
+        if (/(?:ng|[nmbdgrh])$/.test(out) && /^(?:ng|ny|mb|nd|bh|dh|gh|rh)/.test(out.slice(-1) + l) || /ng$/.test(out) && l[0] === 'g') l = "'" + l;
         suku = { c: l, v: 'a' };
       }
       else if (dasar === A) { tutup(); suku = { c: '', v: 'a' }; }

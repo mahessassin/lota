@@ -50,7 +50,7 @@ potong('      <div class="papan" id="papan"', '      <p class="catat">',
        '      <div class="papan" id="papan" role="group" aria-label="Sisipkan huruf"><button type="button" data-h="é" title="é (tanda e)" aria-label="Sisipkan é">é</button>'
        '</div>\n')
 potong('      <p class="catat">', '</p>',
-       '      <p class="catat"><b>e</b>, <b>é</b>, dan e pepet memakai tanda e. Konsonan tanpa vokal diberi tanda pemati. <b>mb nd ngg</b> punya huruf sendiri; huruf khusus Ende: <b>bh dh gh rh hh f</b>. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.')
+       '      <p class="catat"><b>e</b>, <b>é</b>, dan e pepet memakai tanda e. Konsonan tanpa vokal diberi tanda pemati. <b>mb nd ngg</b> punya huruf sendiri; huruf khusus Ende: <b>bh dh gh rh f</b>. Pilih kata lalu klik <b>B</b>, <i>I</i>, atau 🔗.')
 rep('.papan button:hover{border-color:var(--aksen)}', '.papan button:hover{border-color:var(--aksen)}\n.papan button.tanda{font:500 13px var(--sans);padding:0 10px}')
 rep('placeholder="Misalnya: Prasasti Canggal"', 'placeholder="Misalnya: Ende Lio sare pawe"')
 
@@ -60,7 +60,7 @@ potong('    <h3>Menulis</h3>', '    <h3>Tebal, miring, ukuran, dan tautan</h3>',
     <ul>
       <li>Konsonan tanpa vokal diberi <b>tanda pemati</b> otomatis: <i>Pancasila</i> → <span class="aks" data-aks="Pancasila"></span>.</li>
       <li><b>mb, nd, ngg</b> ditulis dengan satu huruf: <i>mbupu</i> → <span class="aks" data-aks="mbupu"></span>. Beri petik bila harus terpisah, misalnya <i>n'da</i>.</li>
-      <li>Huruf khusus Ende: ketik <b>bh</b> (ɓ), <b>dh</b> (ɗ), <b>gh</b> (ɣ), <b>rh</b> (r kedua), <b>hh</b> (ɦ), dan <b>f</b>: <i>bhadha</i> → <span class="aks" data-aks="bhadha"></span>.</li>
+      <li>Huruf khusus Ende: ketik <b>bh</b> (ɓ), <b>dh</b> (ɗ), <b>gh</b> (ɣ), <b>rh</b> (r kedua), dan <b>f</b>: <i>bhadha</i> → <span class="aks" data-aks="bhadha"></span>.</li>
       <li><b>e</b>, <b>é</b>, dan e pepet sama-sama memakai tanda e di depan huruf: <i>Ende</i> → <span class="aks" data-aks="Ende"></span>. Titik dan koma menjadi pallawa. Angka tetap 0–9.</li>
       <li>Bawaannya ditulis <b>berspasi</b> agar mudah dibaca. Pilih <b>Tanpa spasi</b> di atas kolom Tulis bila ingin kata disambung seperti naskah lama.</li>
     </ul>
