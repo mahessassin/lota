@@ -1,0 +1,22 @@
+slug: lota
+nama: Lota
+sebut: aksara Lota
+lang: end-Bugi
+menu_anchor: kata
+menu_nama: Kata Ende
+kredit: Aksara Lota ditampilkan dengan font <a href="NAIK/fonts/Kelimutu-Regular.ttf">Kelimutu</a>, turunan font LotaEnde karya Ridwan Maulana (SIL Open Font License 1.1), dengan kode Unicode Bugis.
+kicker: lota
+kicker_pelajaran: ka ga nga
+h1: Belajar aksara <i>Lota</i>
+lead: Lota Ende, aksara dari pesisir Ende di Pulau Flores. Dari mengenal <i>ka ga nga</i> sampai membaca <i>Ende Lio sare pawe</i>.
+judul: Belajar Aksara Lota (Lota Ende) dari Dasar: Huruf, Tanda Vokal, dan Latihan Gratis
+deskripsi: Belajar membaca dan menulis aksara Lota (Lota Ende) dari Flores: huruf dasar, tanda vokal, tanda pemati, huruf sengau mba, nda, ngga, huruf khusus bba, dda, fa, gha, rra, sampai membaca Ende Lio sare pawe dan Keli Mutu. {N} pelajaran gratis dengan contoh dan latihan interaktif.
+og_desk: Pelajaran gratis aksara Lota Ende dari Flores dengan contoh dan latihan interaktif.
+kursus_desk: Pelajaran gratis membaca dan menulis aksara Lota dari Ende, Flores: huruf dasar, tanda vokal, tanda pemati, huruf sengau mba, nda, ngga, huruf khusus bahasa Ende bba, dda, fa, gha, rra, sampai membaca kata-kata Ende, dengan latihan interaktif.
+=== isi
+    <p><b>Lota</b>, atau <b>Lota Ende</b>, adalah aksara tradisional untuk menulis bahasa Ende di Kabupaten Ende, Pulau Flores, Nusa Tenggara Timur. <i>Lota</i> berarti daun lontar. Aksara ini berasal dari aksara <a href="../../lontara/">Lontara</a> yang dibawa lewat hubungan dagang dengan Sulawesi Selatan dan <a href="../../bima/">Bima</a>, lalu ditambah huruf untuk bunyi khas bahasa Ende. Pembacanya kini tinggal sedikit, sehingga Lota termasuk aksara yang terancam punah.</p>
+    <p>Lota bersifat <b>silabis</b>: setiap huruf dasarnya sudah berbunyi <i>a</i>. Bunyi lain dibentuk dengan <b>tanda vokal</b>, dan konsonan tanpa vokal diberi <b>tanda pemati</b>.</p>
+    <div class="catatan">
+      <p><b>Tentang ejaan.</b> <i>e</i>, <i>é</i>, dan e pepet ditulis dengan tanda yang sama. Huruf khusus Ende diketik <i>bh, dh, f, gh, rh</i> di alat.</p>
+      <p><b>Tentang font.</b> Lota belum ada di Unicode, jadi situs ini memakai kode Unicode Bugis. Font Kelimutu menampilkan kode itu dengan bentuk Lota. Di tempat lain, teks yang disalin tampil sebagai aksara Lontara.</p>
+    </div>

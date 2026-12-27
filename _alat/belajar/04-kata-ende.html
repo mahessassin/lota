@@ -1,0 +1,45 @@
+slug: kata-ende
+nama: Kata-kata Ende
+label: keli mutu
+nama_panjang: Kata-kata Ende: Ende Lio sare pawe, Keli Mutu, Sa'o ria
+judul: Membaca Aksara Lota: Ende Lio Sare Pawe, Keli Mutu, Sa'o Ria
+deskripsi: Pelajaran 4 belajar aksara Lota: membaca semboyan Ende Lio sare pawe, Keli Mutu, Sa'o ria, Gawi, dan Lawo dalam aksara Lota, dengan latihan interaktif. Gratis.
+ajarkan: Membaca kata dan ungkapan dalam aksara Lota
+ringkas: Semua yang sudah dipelajari dipakai untuk membaca semboyan dan budaya Ende-Lio.
+h1: Kata-kata Ende
+lead: Sekarang kamu sudah mengenal huruf dasar, tanda vokal, dan tanda pemati. Saatnya membaca semboyan dan kata-kata budaya Ende-Lio dalam aksaranya sendiri.
+=== isi
+  <section>
+    <h2>Semboyan dan budaya Ende</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><i>Ende Lio sare pawe</i></td><td class="aks" data-aks="Ende Lio sare pawe"></td><td>Semboyan Kabupaten Ende. Sare pawe kira-kira berarti baik dan indah.</td></tr>
+        <tr><td><i>Keli Mutu</i></td><td class="aks" data-aks="Keli Mutu"></td><td>Gunung dengan tiga danau kawah yang warnanya berubah-ubah. Keli berarti gunung dan mutu berarti mendidih.</td></tr>
+        <tr><td><i>Sa'o ria</i></td><td class="aks" data-aks="Sa'o ria"></td><td>Rumah adat besar orang Lio, beratap ilalang tinggi dan curam.</td></tr>
+        <tr><td><i>Gawi</i></td><td class="aks" data-aks="Gawi"></td><td>Tarian adat; penarinya bergandengan tangan membentuk lingkaran.</td></tr>
+        <tr><td><i>Lawo</i></td><td class="aks" data-aks="Lawo"></td><td>Sarung tenun ikat perempuan Ende-Lio.</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p>Perhatikan <i>Ende</i>: <i>nd</i> ditulis dengan huruf sengau <i>nda</i>. Pada <i>Sa'o</i> dan <i>Lio</i>, vokal kedua ditulis dengan huruf <i>a</i> sebagai pembawa.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>1 · Baca tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="arti"><div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="tulis"><div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selesai!</b> Kamu sudah mengenal semua bagian aksara Lota. Sekarang tulis namamu sendiri, lalu jadikan gambar.</p>
+      <a class="tombol" href="../../#alat">Buka alat alih aksara →</a>
+    </div>
+  </section>
+=== skrip
+  const FRASA = [["Ende Lio sare pawe", "Ende Lio baik dan indah"], ["Keli Mutu", "gunung dengan tiga danau kawah"], ["Sa'o ria", "rumah adat besar orang Lio"], ["Gawi", "tarian adat Ende-Lio"], ["Lawo", "sarung tenun ikat perempuan"]];
+  const ubah = kit.ubahVokal(['a', 'i', 'u', 'e', 'o']);
+  kit.kata(document.getElementById('baca'), FRASA, { ubah });
+  kit.arti(document.getElementById('arti'), FRASA, { jumlah: 5 });
+  kit.kata(document.getElementById('tulis'), FRASA, { mode: 'tulis', ubah });
